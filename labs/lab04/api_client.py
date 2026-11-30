@@ -6,11 +6,10 @@ NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 
 
 class NvdError(Exception):
-    """Помилка отримання даних від NVD."""
+    pass
 
 
 def build_headers() -> dict[str, str]:
-    """Зібрати HTTP-заголовки для запиту до NVD."""
     headers = {"Accept": "application/json"}
     key = os.getenv("NVD_API_KEY", "").strip()
     if key:
@@ -19,7 +18,6 @@ def build_headers() -> dict[str, str]:
 
 
 def fetch_response(cve_id: str) -> object:
-    """Отримати й декодувати відповідь NVD для одного CVE."""
     try:
         response = requests.get(
             NVD_URL,

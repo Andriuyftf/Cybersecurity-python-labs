@@ -2,7 +2,7 @@ VARIANT = 13
 
 
 class DataError(ValueError):
-    """Дані відповіді не відповідають вимогам"""
+    pass
 
 
 def _optional_text(data: dict, key: str) -> str | None:
